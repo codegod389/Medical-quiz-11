@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structure of the Eyeball: Comprehensive Ophthalmic Quiz</title>
+    <style>
+        :root {
+            --primary: #0a2f6c;
+            --secondary: #1e4d8c;
+            --accent: #3a6ea5;
+            --light: #e6f0fa;
+            --dark: #05203c;
+            --success: #2e8b57;
+            --warning: #d4af37;
+            --danger: #b22222;
+            --cornea-color: #b0e0e6;
+            --sclera-color: #f5f5f5;
+            --uvea-color: #8a6e4b;
+            --retina-color: #9370db;
+            --lens-color: #ffdab9;
+            --vitreous-color: #d8bfd8;
+            --aqueous-color: #add8e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(5, 32, 60, 0.9), rgba(10, 47, 108, 0.9)), 
+                        url('https://images.unsplash.com/photo-1588685237814-6f8a5b6b7f3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .eye-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .info-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .quiz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .questions-section {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section.visible {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 5px;
+        }
+        
+        .question-number::before {
+            content: "Q";
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .question-text {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            background: linear-gradient(to right, var(--light), #f0f7ff);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cornea-note {
+            background: linear-gradient(to right, #e0f2fe, #bae6fd);
+            border-left: 5px solid #0284c7;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sclera-note {
+            background: linear-gradient(to right, #f5f5f5, #e5e5e5);
+            border-left: 5px solid #6b7280;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .uvea-note {
+            background: linear-gradient(to right, #fef3c7, #fde68a);
+            border-left: 5px solid #b45309;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .retina-note {
+            background: linear-gradient(to right, #ede9fe, #ddd6fe);
+            border-left: 5px solid #7c3aed;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .lens-note {
+            background: linear-gradient(to right, #fef9c3, #fef08a);
+            border-left: 5px solid #ca8a04;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .vitreous-note {
+            background: linear-gradient(to right, #f1f5f9, #e2e8f0);
+            border-left: 5px solid #475569;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-style: italic;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .aqueous-note {
+            background: linear-gradient(to right, #dbeafe, #bfdbfe);
+            border-left: 5px solid #2563eb;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 18px 25px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.08rem;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+            border-right: 2px solid #cbd5e0;
+        }
+        
+        .option-content {
+            margin-left: 45px;
+        }
+        
+        .option:hover {
+            background-color: #e6f0fa;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background-color: #d4e6fa;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(10, 47, 108, 0.15);
+        }
+        
+        .option.correct {
+            background-color: #f0fff8;
+            border-color: var(--success);
+            box-shadow: 0 4px 12px rgba(46, 139, 87, 0.15);
+        }
+        
+        .option.incorrect {
+            background-color: #fff5f5;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(178, 34, 34, 0.15);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.15rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            flex: 2;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #ffffff, #f0f7ff);
+            color: var(--dark);
+            flex: 1;
+            border: 2px solid #cbd5e0;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 25px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .passed .stat-value {
+            color: var(--success);
+        }
+        
+        .failed .stat-value {
+            color: var(--danger);
+        }
+        
+        .attempted .stat-value {
+            color: var(--secondary);
+        }
+        
+        .answer-bank {
+            margin-top: 50px;
+        }
+        
+        .answer-item {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-correct {
+            color: var(--success);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0fff4;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .answer-incorrect {
+            color: var(--danger);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff5f5;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            transition: width 0.5s;
+        }
+        
+        .eye-diagram {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+        }
+        
+        .eye-component {
+            text-align: center;
+            padding: 10px;
+            flex: 1;
+            min-width: 100px;
+        }
+        
+        .component-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border: 2px solid #ccc;
+        }
+        
+        .cornea-circle {
+            background: var(--cornea-color);
+            color: #333;
+        }
+        
+        .sclera-circle {
+            background: var(--sclera-color);
+            color: #333;
+            border: 2px solid #aaa;
+        }
+        
+        .uvea-circle {
+            background: var(--uvea-color);
+            color: white;
+        }
+        
+        .retina-circle {
+            background: var(--retina-color);
+        }
+        
+        .lens-circle {
+            background: var(--lens-color);
+            color: #333;
+        }
+        
+        @media (max-width: 1200px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .eye-diagram {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="eye-icon">👁️</div>
+            <h1>Structure of the Eyeball: Comprehensive Ophthalmic Quiz</h1>
+            <p class="subtitle">40 Questions Covering Anatomy & Physiology of the Eyeball: Layers, Chambers, Lens, Retina, and Visual Pathways</p>
+            <div class="difficulty-badge">ADVANCED OPHTHALMIC ANATOMY & PHYSIOLOGY</div>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-value">40</div>
+                <div class="info-label">Questions</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">3 Tunics</div>
+                <div class="info-label">Fibrous, Vascular, Neural</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">2 Chambers</div>
+                <div class="info-label">Anterior & Posterior</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Retina</div>
+                <div class="info-label">10 Layers</div>
+            </div>
+        </div>
+        
+        <div class="eye-diagram">
+            <div class="eye-component">
+                <div class="component-circle cornea-circle">Cornea</div>
+                <small>Transparent window</small>
+            </div>
+            <div class="eye-component">
+                <div class="component-circle sclera-circle">Sclera</div>
+                <small>White outer coat</small>
+            </div>
+            <div class="eye-component">
+                <div class="component-circle uvea-circle">Uvea</div>
+                <small>Iris, ciliary body, choroid</small>
+            </div>
+            <div class="eye-component">
+                <div class="component-circle retina-circle">Retina</div>
+                <small>Neural layer</small>
+            </div>
+            <div class="eye-component">
+                <div class="component-circle lens-circle">Lens</div>
+                <small>Accommodation</small>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="questions-section" id="questions-section">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+            
+            <div class="answer-section" id="answer-section">
+                <h2>Comprehensive Answer Bank</h2>
+                <p>Detailed explanations based on ophthalmic anatomy and physiology</p>
+                <div id="answer-bank">
+                    <!-- Answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" id="reset-btn">Reset Quiz</button>
+            <button class="submit-btn" id="submit-btn">Submit Answers</button>
+        </div>
+        
+        <div class="results-section" id="results-section">
+            <div class="score-display">
+                <h2>Your Eyeball Structure Knowledge Score</h2>
+                <div class="score-value" id="score-value">0/40</div>
+                <p>Comprehensive Coverage of Ophthalmic Anatomy and Physiology</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box attempted">
+                    <div class="stat-value" id="attempted-value">0</div>
+                    <div class="stat-label">Questions Attempted</div>
+                </div>
+                <div class="stat-box passed">
+                    <div class="stat-value" id="passed-value">0</div>
+                    <div class="stat-label">Questions Passed</div>
+                </div>
+                <div class="stat-box failed">
+                    <div class="stat-value" id="failed-value">0</div>
+                    <div class="stat-label">Questions Failed</div>
+                </div>
+            </div>
+            
+            <div class="answer-bank">
+                <h3>Detailed Explanations</h3>
+                <div id="detailed-answers">
+                    <!-- Detailed answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 40 Comprehensive questions on Structure of the Eyeball
+        const quizData = [
+            {
+                question: "The outermost layer of the eyeball consists of:",
+                options: [
+                    "Cornea and sclera",
+                    "Iris and ciliary body",
+                    "Choroid and retina",
+                    "Lens and vitreous body"
+                ],
+                correct: 0,
+                explanation: "The fibrous tunic (outer layer) comprises the transparent cornea anteriorly and opaque sclera posteriorly. It provides shape, protection, and attachment for extraocular muscles."
+            },
+            {
+                question: "Which structure is continuous with the dura mater of the brain?",
+                options: [
+                    "Sclera",
+                    "Cornea",
+                    "Choroid",
+                    "Optic nerve sheath"
+                ],
+                correct: 3,
+                explanation: "The optic nerve is surrounded by meninges: dura, arachnoid, pia mater. The dura mater of the brain continues as the outer sheath of the optic nerve, blending with the sclera at the back of the eye."
+            },
+            {
+                question: "The vascular layer of the eye (uvea) includes all EXCEPT:",
+                options: [
+                    "Choroid",
+                    "Ciliary body",
+                    "Iris",
+                    "Retina"
+                ],
+                correct: 3,
+                explanation: "Uvea = iris, ciliary body, choroid. Retina is the inner neural layer. Uvea provides blood supply to outer retinal layers and regulates light entry and accommodation."
+            },
+            {
+                question: "The cornea is avascular and receives nutrients from:",
+                options: [
+                    "Aqueous humor and tears",
+                    "Vitreous humor",
+                    "Choroidal blood vessels",
+                    "Retinal arteries"
+                ],
+                correct: 0,
+                explanation: "Cornea lacks blood vessels; it receives oxygen from air and nutrients via diffusion from aqueous humor (posteriorly) and tears (anteriorly). Its transparency depends on avascularity and regular collagen arrangement."
+            },
+            {
+                question: "Which layer of the cornea is responsible for its transparency?",
+                options: [
+                    "Epithelium",
+                    "Bowman's layer",
+                    "Stroma",
+                    "Endothelium"
+                ],
+                correct: 2,
+                explanation: "The corneal stroma constitutes 90% of thickness; its transparency results from uniform collagen fibril diameter, regular spacing, and deturgescence maintained by endothelial pumps. Disruption causes edema and opacity."
+            },
+            {
+                question: "The function of the iris is to:",
+                options: [
+                    "Regulate light entry",
+                    "Focus light",
+                    "Produce aqueous humor",
+                    "Absorb scattered light"
+                ],
+                correct: 0,
+                explanation: "Iris acts as a diaphragm, controlling pupil size via sphincter pupillae (parasympathetic, constriction) and dilator pupillae (sympathetic, dilation). Regulates light reaching retina and depth of focus."
+            },
+            {
+                question: "The ciliary body is responsible for:",
+                options: [
+                    "Aqueous humor production and accommodation",
+                    "Light absorption",
+                    "Rhodopsin regeneration",
+                    "Vitreous production"
+                ],
+                correct: 0,
+                explanation: "Ciliary body has two functions: 1) Ciliary processes secrete aqueous humor into posterior chamber; 2) Ciliary muscle (smooth) contracts during accommodation, relaxing zonules to allow lens rounding for near vision."
+            },
+            {
+                question: "Aqueous humor flows from the posterior chamber to the anterior chamber through the:",
+                options: [
+                    "Pupil",
+                    "Trabecular meshwork",
+                    "Canal of Schlemm",
+                    "Zonular fibers"
+                ],
+                correct: 0,
+                explanation: "Aqueous humor produced by ciliary processes flows from posterior chamber → through pupil → anterior chamber → drains via trabecular meshwork → canal of Schlemm → aqueous veins. Blockage causes glaucoma."
+            },
+            {
+                question: "The normal intraocular pressure (IOP) range is:",
+                options: [
+                    "5-10 mmHg",
+                    "10-21 mmHg",
+                    "22-30 mmHg",
+                    "30-40 mmHg"
+                ],
+                correct: 1,
+                explanation: "Normal IOP = 10-21 mmHg. Maintained by balance between aqueous production (ciliary body) and drainage (trabecular/uveoscleral). Elevated IOP (>21 mmHg) is a major risk factor for glaucoma."
+            },
+            {
+                question: "The lens is held in place by:",
+                options: [
+                    "Zonular fibers (suspensory ligaments)",
+                    "Vitreous attachments",
+                    "Ciliary processes",
+                    "Iris pillars"
+                ],
+                correct: 0,
+                explanation: "Zonular fibers (from ciliary body) attach to lens capsule, suspending lens. During accommodation, ciliary muscle contraction relaxes zonules, allowing lens to become more convex (increase refractive power)."
+            },
+            {
+                question: "The lens epithelium is located:",
+                options: [
+                    "Under the anterior capsule only",
+                    "Under the posterior capsule only",
+                    "Throughout the lens",
+                    "Only at the equator"
+                ],
+                correct: 0,
+                explanation: "Lens epithelium exists only beneath anterior capsule. Cells at equator differentiate into lens fibers, which lose nuclei and organelles, forming the lens substance. Posterior capsule has no epithelium."
+            },
+            {
+                question: "The vitreous body is composed of:",
+                options: [
+                    "99% water with collagen and hyaluronic acid",
+                    "Pure water",
+                    "Mucous secretion",
+                    "Aqueous humor"
+                ],
+                correct: 0,
+                explanation: "Vitreous humor (body) is a gel consisting of 99% water, type II collagen fibrils, hyaluronic acid, and hyalocytes. It occupies posterior cavity, maintains eye shape, and is not replaced if lost."
+            },
+            {
+                question: "Which structure separates the anterior and posterior chambers?",
+                options: [
+                    "Iris",
+                    "Lens",
+                    "Ciliary body",
+                    "Zonules"
+                ],
+                correct: 0,
+                explanation: "Anterior chamber = between cornea and iris; Posterior chamber = between iris and lens. They communicate through the pupil. Both contain aqueous humor."
+            },
+            {
+                question: "The fovea centralis is characterized by:",
+                options: [
+                    "High concentration of cones, no rods",
+                    "High concentration of rods, no cones",
+                    "Equal rods and cones",
+                    "No photoreceptors"
+                ],
+                correct: 0,
+                explanation: "Fovea (center of macula) contains only cones (for high-acuity color vision). Rods are absent. Each cone connects to a single bipolar cell, enabling sharpest vision. Surrounding parafovea has mixed rods and cones."
+            },
+            {
+                question: "The optic disc is:",
+                options: [
+                    "The blind spot where optic nerve exits",
+                    "Area of highest visual acuity",
+                    "Where cones are concentrated",
+                    "Site of light absorption"
+                ],
+                correct: 0,
+                explanation: "Optic disc has no photoreceptors, causing a physiological blind spot. It is where retinal ganglion cell axons converge to form optic nerve. Central retinal artery and vein pass through here."
+            },
+            {
+                question: "The macula lutea owes its yellow color to:",
+                options: [
+                    "Xanthophyll pigments (lutein, zeaxanthin)",
+                    "Blood vessels",
+                    "Melanin",
+                    "Lipofuscin"
+                ],
+                correct: 0,
+                explanation: "Macula contains yellow carotenoid pigments (lutein, zeaxanthin) that protect against blue light damage and reduce chromatic aberration. Central fovea (within macula) is pigment-free for optimal clarity."
+            },
+            {
+                question: "Rods are responsible for:",
+                options: [
+                    "Scotopic vision (low light, black & white)",
+                    "Photopic vision (bright light, color)",
+                    "High visual acuity",
+                    "Color discrimination"
+                ],
+                correct: 0,
+                explanation: "Rods: high sensitivity, low acuity, monochromatic, function in dim light (scotopic). Cones: low sensitivity, high acuity, three types for color (photopic). Rods outnumber cones 20:1."
+            },
+            {
+                question: "Rhodopsin is found in:",
+                options: [
+                    "Rod outer segments",
+                    "Cone outer segments",
+                    "Bipolar cells",
+                    "Ganglion cells"
+                ],
+                correct: 0,
+                explanation: "Rhodopsin = visual pigment in rods (opsin + retinal). Cones have photopsins (iodopsins) with different opsins for color. Phototransduction: light isomerizes 11-cis-retinal to all-trans, activating cascade."
+            },
+            {
+                question: "Which layer of the retina contains the cell bodies of photoreceptors?",
+                options: [
+                    "Outer nuclear layer",
+                    "Inner nuclear layer",
+                    "Ganglion cell layer",
+                    "Pigment epithelium"
+                ],
+                correct: 0,
+                explanation: "Outer nuclear layer = photoreceptor cell bodies. Inner nuclear layer = bipolar, horizontal, amacrine cells. Ganglion cell layer = ganglion cells. Photoreceptor inner/outer segments lie external to outer nuclear layer."
+            },
+            {
+                question: "The retinal pigment epithelium (RPE) functions include all EXCEPT:",
+                options: [
+                    "Phagocytosis of shed photoreceptor outer segments",
+                    "Vitamin A metabolism (retinoid cycling)",
+                    "Action potential generation",
+                    "Blood-retina barrier"
+                ],
+                correct: 2,
+                explanation: "RPE performs: phagocytosis of outer segment tips, vitamin A recycling, light absorption (prevents scatter), ion/fluid transport, and forms outer blood-retina barrier. It does NOT generate action potentials; that's neuronal function."
+            },
+            {
+                question: "Which cells in the retina generate action potentials?",
+                options: [
+                    "Ganglion cells",
+                    "Bipolar cells",
+                    "Horizontal cells",
+                    "Photoreceptors"
+                ],
+                correct: 0,
+                explanation: "Only retinal ganglion cells and some amacrine cells generate action potentials. Photoreceptors, bipolar, horizontal cells use graded potentials. Ganglion cell axons form optic nerve."
+            },
+            {
+                question: "The optic nerve is composed of axons from:",
+                options: [
+                    "Retinal ganglion cells",
+                    "Bipolar cells",
+                    "Photoreceptors",
+                    "Müller cells"
+                ],
+                correct: 0,
+                explanation: "Optic nerve (~1 million axons) consists of retinal ganglion cell axons. They exit at optic disc, become myelinated by oligodendrocytes after lamina cribrosa, and project to LGN, superior colliculus, etc."
+            },
+            {
+                question: "The blind spot corresponds to:",
+                options: [
+                    "Optic disc",
+                    "Fovea",
+                    "Macula",
+                    "Ora serrata"
+                ],
+                correct: 0,
+                explanation: "Optic disc lacks photoreceptors. Located ~15° nasal to fovea. Normally not perceived due to filling-in by brain. Enlarged blind spot may indicate papilledema or optic nerve disease."
+            },
+            {
+                question: "The ora serrata is:",
+                options: [
+                    "The junction between retina and ciliary body",
+                    "The center of macula",
+                    "The optic nerve head",
+                    "The lens equator"
+                ],
+                correct: 0,
+                explanation: "Ora serrata = serrated border between neural retina (posterior) and non-visual retina (ciliary epithelium). It marks the end of the functional retina. Retinal detachments often begin here."
+            },
+            {
+                question: "Which structure produces the vitreous humor?",
+                options: [
+                    "Non-pigmented ciliary epithelium",
+                    "Lens epithelium",
+                    "Retinal pigment epithelium",
+                    "Hyalocytes in vitreous"
+                ],
+                correct: 3,
+                explanation: "Vitreous humor is produced during embryonic life by hyalocytes and maintained thereafter. Hyalocytes (macrophage-like) in vitreous cortex produce hyaluronic acid and collagen. Unlike aqueous, vitreous is not continuously replaced."
+            },
+            {
+                question: "The refractive power of the cornea is approximately:",
+                options: [
+                    "+43 diopters",
+                    "+20 diopters",
+                    "+15 diopters",
+                    "+60 diopters"
+                ],
+                correct: 0,
+                explanation: "Cornea provides about 43 diopters (2/3 of eye's total refractive power, ~60D). Lens provides ~20D but can increase accommodation. Refractive index of cornea = 1.376, air interface critical."
+            },
+            {
+                question: "During accommodation for near vision, the lens becomes:",
+                options: [
+                    "More convex (increased power)",
+                    "Flatter (decreased power)",
+                    "Thinner",
+                    "Displaced posteriorly"
+                ],
+                correct: 0,
+                explanation: "Accommodation: ciliary muscle contracts → zonules relax → lens elastic capsule causes lens to become rounder (more convex) → increased refractive power. Presbyopia = age-related loss of accommodation."
+            },
+            {
+                question: "The space of Fontana is part of:",
+                options: [
+                    "Trabecular meshwork",
+                    "Ciliary processes",
+                    "Vitreous chamber",
+                    "Lens capsule"
+                ],
+                correct: 0,
+                explanation: "Spaces of Fontana (intertrabecular spaces) are gaps in trabecular meshwork allowing aqueous drainage to Schlemm's canal. They are lined by trabecular endothelial cells."
+            },
+            {
+                question: "The canal of Schlemm drains into:",
+                options: [
+                    "Aqueous veins → episcleral veins",
+                    "Choroidal veins",
+                    "Retinal veins",
+                    "Ciliary veins"
+                ],
+                correct: 0,
+                explanation: "Schlemm's canal is a circular channel at limbus. Aqueous drains via collector channels into aqueous veins, then into episcleral veins (part of venous system). Obstruction increases IOP."
+            },
+            {
+                question: "The blood supply to the inner retina (inner 2/3) comes from:",
+                options: [
+                    "Central retinal artery",
+                    "Choroidal circulation",
+                    "Long posterior ciliary arteries",
+                    "Anterior ciliary arteries"
+                ],
+                correct: 0,
+                explanation: "Central retinal artery (branch of ophthalmic artery) supplies inner retinal layers (to inner nuclear layer). Outer retina (photoreceptors) receives from choriocapillaris (choroid). Central retinal vein drains via cavernous sinus."
+            },
+            {
+                question: "The lamina cribrosa is:",
+                options: [
+                    "Perforated area of sclera through which optic nerve fibers pass",
+                    "Part of the lens",
+                    "Retinal layer",
+                    "Corneal layer"
+                ],
+                correct: 0,
+                explanation: "Lamina cribrosa = sieve-like region of posterior sclera where optic nerve axons exit. It's a weak point in glaucoma, where high IOP causes cupping and axon damage."
+            },
+            {
+                question: "Which muscle is responsible for pupil constriction?",
+                options: [
+                    "Sphincter pupillae",
+                    "Dilator pupillae",
+                    "Ciliary muscle",
+                    "Superior rectus"
+                ],
+                correct: 0,
+                explanation: "Sphincter pupillae (circular) is innervated by parasympathetic fibers (CN III) causing miosis. Dilator pupillae (radial) is sympathetic causing mydriasis. Both are smooth muscles of iris."
+            },
+            {
+                question: "The refractive index of the lens is highest in the:",
+                options: [
+                    "Nucleus",
+                    "Cortex",
+                    "Capsule",
+                    "Equator"
+                ],
+                correct: 0,
+                explanation: "Lens nucleus has higher refractive index (1.41) than cortex (1.39) due to tighter packing of lens fibers. This gradient reduces spherical aberration."
+            },
+            {
+                question: "The term 'emmetropia' means:",
+                options: [
+                    "Normal refractive state with distant objects focused on retina",
+                    "Nearsightedness",
+                    "Farsightedness",
+                    "Astigmatism"
+                ],
+                correct: 0,
+                explanation: "Emmetropia = parallel light rays from distant objects focus exactly on retina without accommodation. Myopia (nearsighted): focus in front of retina. Hyperopia (farsighted): focus behind retina. Astigmatism: irregular curvature."
+            },
+            {
+                question: "Which cells in the retina are responsible for lateral inhibition and contrast enhancement?",
+                options: [
+                    "Horizontal and amacrine cells",
+                    "Bipolar cells",
+                    "Ganglion cells",
+                    "Müller cells"
+                ],
+                correct: 0,
+                explanation: "Horizontal cells (outer plexiform layer) mediate lateral inhibition between photoreceptors and bipolar cells, enhancing contrast. Amacrine cells (inner plexiform layer) modulate bipolar-ganglion signals."
+            },
+            {
+                question: "The blind spot can be demonstrated clinically using:",
+                options: [
+                    "Amsler grid",
+                    "Confrontation visual field test",
+                    "Snellen chart",
+                    "Tonometry"
+                ],
+                correct: 1,
+                explanation: "Confrontation test or perimetry can map blind spot. Amsler grid tests macular function. Snellen tests visual acuity. Tonometry measures IOP."
+            },
+            {
+                question: "The function of the tapetum lucidum (in animals) is to:",
+                options: [
+                    "Reflect light back through retina, enhancing sensitivity",
+                    "Absorb stray light",
+                    "Produce melanin",
+                    "Regulate pupil size"
+                ],
+                correct: 0,
+                explanation: "Tapetum lucidum (present in many nocturnal animals, not humans) is a reflective layer behind retina (in choroid or RPE) that reflects light, giving photoreceptors a second pass, improving night vision (causes eyeshine)."
+            },
+            {
+                question: "The blood-aqueous barrier is formed by:",
+                options: [
+                    "Tight junctions of non-pigmented ciliary epithelium and iris vessels",
+                    "Retinal pigment epithelium",
+                    "Corneal endothelium",
+                    "Bruch's membrane"
+                ],
+                correct: 0,
+                explanation: "Blood-aqueous barrier: tight junctions between non-pigmented ciliary epithelial cells (prevent protein leakage into aqueous) and between iris capillary endothelial cells. Disruption (e.g., inflammation) causes flare."
+            },
+            {
+                question: "The uveoscleral outflow pathway accounts for what percentage of aqueous drainage?",
+                options: [
+                    "10-20%",
+                    "50-60%",
+                    "80-90%",
+                    "0%"
+                ],
+                correct: 0,
+                explanation: "Uveoscleral outflow (through ciliary muscle into supraciliary space) accounts for ~10-20% of aqueous drainage in humans, the rest via trabecular. It increases with certain drugs (prostaglandin analogs)."
+            },
+            {
+                question: "Which cranial nerve carries parasympathetic fibers for accommodation and pupil constriction?",
+                options: [
+                    "Oculomotor (CN III)",
+                    "Trigeminal (CN V)",
+                    "Facial (CN VII)",
+                    "Trochlear (CN IV)"
+                ],
+                correct: 0,
+                explanation: "CN III (oculomotor) carries parasympathetic fibers to sphincter pupillae and ciliary muscle via ciliary ganglion. Lesion causes dilated pupil, loss of accommodation, and ptosis/diplopia."
+            },
+            {
+                question: "The structure that marks the peripheral limit of the retina is the:",
+                options: [
+                    "Ora serrata",
+                    "Optic disc",
+                    "Macula",
+                    "Equator"
+                ],
+                correct: 0,
+                explanation: "Ora serrata is the anterior termination of neural retina. Beyond it, the ciliary body and iris have non-visual epithelium. Retinal detachments often extend to ora serrata."
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionsSection = document.getElementById('questions-section');
+            const answerSection = document.getElementById('answer-section');
+            const answerBank = document.getElementById('answer-bank');
+            const submitBtn = document.getElementById('submit-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultsSection = document.getElementById('results-section');
+            const scoreValue = document.getElementById('score-value');
+            const attemptedValue = document.getElementById('attempted-value');
+            const passedValue = document.getElementById('passed-value');
+            const failedValue = document.getElementById('failed-value');
+            const detailedAnswers = document.getElementById('detailed-answers');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let userAnswers = Array(quizData.length).fill(null);
+            
+            // Create question elements with shuffled answer options
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                // Shuffle the options but remember correct answer position
+                const optionsWithIndices = questionData.options.map((option, i) => ({ option, originalIndex: i }));
+                const shuffledOptions = shuffleArray([...optionsWithIndices]);
+                const correctAnswerNewIndex = shuffledOptions.findIndex(item => item.originalIndex === questionData.correct);
+                
+                // Store the new correct index in the question data
+                questionData.shuffledCorrect = correctAnswerNewIndex;
+                
+                // Determine which note type to add based on question content
+                let noteType = 'vitreous-note'; // default
+                const qText = questionData.question.toLowerCase();
+                if (qText.includes('cornea') || qText.includes('corneal')) {
+                    noteType = 'cornea-note';
+                } else if (qText.includes('sclera')) {
+                    noteType = 'sclera-note';
+                } else if (qText.includes('uvea') || qText.includes('choroid') || qText.includes('ciliary') || qText.includes('iris')) {
+                    noteType = 'uvea-note';
+                } else if (qText.includes('retina') || qText.includes('rod') || qText.includes('cone') || qText.includes('fovea') || qText.includes('macula') || qText.includes('optic')) {
+                    noteType = 'retina-note';
+                } else if (qText.includes('lens')) {
+                    noteType = 'lens-note';
+                } else if (qText.includes('vitreous') || qText.includes('vitreous body')) {
+                    noteType = 'vitreous-note';
+                } else if (qText.includes('aqueous') || qText.includes('schlemm') || qText.includes('iop') || qText.includes('intraocular pressure')) {
+                    noteType = 'aqueous-note';
+                }
+                
+                const categoryNote = `<div class="${noteType}">Ophthalmic Focus: This question examines structure, function, or clinical relevance of the eyeball component.</div>`;
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${questionData.question}</div>
+                    ${categoryNote}
+                    <div class="options">
+                        ${shuffledOptions.map((item, optionIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optionIndex}" data-original="${item.originalIndex}" data-letter="${String.fromCharCode(65 + optionIndex)}">
+                                <div class="option-content">${item.option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsSection.appendChild(questionElement);
+                
+                // Create answer element for answer bank
+                const answerElement = document.createElement('div');
+                answerElement.className = 'answer-item';
+                answerElement.innerHTML = `
+                    <strong>${index + 1}. ${questionData.question}</strong><br>
+                    <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span>
+                `;
+                answerBank.appendChild(answerElement);
+            });
+            
+            // Update progress bar
+            function updateProgress() {
+                const answered = userAnswers.filter(answer => answer !== null).length;
+                const progress = (answered / quizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Remove selected class from all options in this question
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store user's answer
+                    userAnswers[questionIndex] = optionIndex;
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+            
+            // Submit button event listener
+            submitBtn.addEventListener('click', function() {
+                let score = 0;
+                let attempted = 0;
+                let passed = 0;
+                let failed = 0;
+                
+                // Clear previous detailed answers
+                detailedAnswers.innerHTML = '';
+                
+                // Evaluate answers
+                quizData.forEach((questionData, index) => {
+                    const userAnswer = userAnswers[index];
+                    const correctAnswer = questionData.shuffledCorrect;
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${index}"]`);
+                    
+                    if (userAnswer !== null) {
+                        attempted++;
+                        
+                        // Mark correct/incorrect answers
+                        questionOptions.forEach((option, optionIndex) => {
+                            if (optionIndex === correctAnswer) {
+                                option.classList.add('correct');
+                            } else if (optionIndex === userAnswer && userAnswer !== correctAnswer) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        
+                        if (userAnswer === correctAnswer) {
+                            score++;
+                            passed++;
+                        } else {
+                            failed++;
+                        }
+                        
+                        // Get the original letter for the user's answer
+                        const userOptionElement = document.querySelector(`.option[data-question="${index}"][data-option="${userAnswer}"]`);
+                        const userOriginalIndex = userOptionElement ? parseInt(userOptionElement.getAttribute('data-original')) : null;
+                        const userAnswerLetter = userOriginalIndex !== null ? String.fromCharCode(65 + userOriginalIndex) : '?';
+                        const userAnswerText = userOptionElement ? userOptionElement.querySelector('.option-content').textContent : 'Not selected';
+                        
+                        // Create detailed answer element
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        const userAnswerClass = userAnswer === correctAnswer ? 'answer-correct' : 'answer-incorrect';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="${userAnswerClass}">Your answer: ${userAnswerLetter}. ${userAnswerText}</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="vitreous-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    } else {
+                        // Create detailed answer for unattempted question
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="answer-incorrect">Your answer: Not attempted</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="vitreous-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    }
+                });
+                
+                // Update score and stats
+                scoreValue.textContent = `${score}/${quizData.length}`;
+                attemptedValue.textContent = attempted;
+                passedValue.textContent = passed;
+                failedValue.textContent = failed;
+                
+                // Show results section and answer section
+                resultsSection.style.display = 'block';
+                answerSection.classList.add('visible');
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Reset button event listener
+            resetBtn.addEventListener('click', function() {
+                userAnswers = Array(quizData.length).fill(null);
+                
+                // Clear all selections
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Hide results section and answer section
+                resultsSection.style.display = 'none';
+                answerSection.classList.remove('visible');
+                
+                // Reset progress bar
+                progressBar.style.width = '0%';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
